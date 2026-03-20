@@ -1,0 +1,93 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=JetBrains+Mono:wght@400;700&display=swap');
+
+@theme {
+  --font-sans: "Silkscreen", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  --color-cyan: #00ffff;
+  --color-magenta: #ff00ff;
+  --color-neon-purple: #bc13fe;
+  --color-neon-blue: #01ffff;
+  --color-neon-pink: #ff00ff;
+  --color-neon-green: #39ff14;
+}
+
+@layer base {
+  body {
+    @apply bg-black text-cyan font-sans antialiased overflow-x-hidden;
+    background-image: 
+      linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%),
+      linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+    background-size: 100% 2px, 3px 100%;
+    pointer-events: auto;
+  }
+}
+
+@layer utilities {
+  .glitch-border {
+    border: 2px solid var(--color-cyan);
+    box-shadow: 2px 0 var(--color-magenta), -2px 0 var(--color-cyan);
+    position: relative;
+  }
+
+  .glitch-border::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.15),
+      rgba(0, 0, 0, 0.15) 1px,
+      transparent 1px,
+      transparent 2px
+    );
+    pointer-events: none;
+  }
+
+  .text-glitch {
+    text-shadow: 2px 0 var(--color-magenta), -2px 0 var(--color-cyan);
+  }
+
+  .scanline {
+    width: 100%;
+    height: 100px;
+    z-index: 99;
+    background: linear-gradient(0deg, rgba(0, 0, 0, 0) 0%, rgba(255, 255, 255, 0.2) 50%, rgba(0, 0, 0, 0) 100%);
+    opacity: 0.1;
+    position: absolute;
+    bottom: 100%;
+    animation: scanline 6s linear infinite;
+  }
+
+  @keyframes scanline {
+    0% { bottom: 100%; }
+    100% { bottom: -100px; }
+  }
+
+  .screen-tear {
+    animation: tear 0.2s infinite;
+  }
+
+  @keyframes tear {
+    0% { transform: translateX(0); }
+    5% { transform: translateX(2px) skewX(5deg); }
+    10% { transform: translateX(-2px) skewX(-5deg); }
+    15% { transform: translateX(0); }
+  }
+
+  .static-noise {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('https://media.giphy.com/media/oEI9uWUzn938w/giphy.gif');
+    opacity: 0.03;
+    pointer-events: none;
+    z-index: 100;
+  }
+}
